@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Списък за пазаруване</string>
+    <string name="empty_list">Списъкът е празен</string>
+    <string name="add_product">Добави продукт</string>
+    <string name="product_name">Име на продукта</string>
+    <string name="product_quantity">Количество</string>
+    <string name="default_product_quantity" translatable="false">1</string>
+    <string name="save_product">Запази</string>
+    <string name="navigate_back">Назад</string>
+</resources>
