@@ -7,4 +7,18 @@
     <string name="default_product_quantity" translatable="false">1</string>
     <string name="save_product">Запази</string>
     <string name="navigate_back">Назад</string>
+    <string name="edit_product">Редактирай</string>
+    <string name="delete_product">Изтрий</string>
+    <string name="edit_product_description">Редактирай %1$s</string>
+    <string name="delete_product_description">Изтрий %1$s</string>
+    <string name="product_quantity_value">Количество: %1$d</string>
+    <string name="product_name_required">Въведи име на продукта.</string>
+    <string name="product_quantity_invalid">Въведи цяло число, по-голямо от нула.</string>
+    <string name="delete_product_title">Изтриване на продукт</string>
+    <string name="delete_product_message">Да изтрия ли „%1$s“ от списъка?</string>
+    <string name="cancel">Отказ</string>
+    <string name="list_load_failed">Списъкът не може да се зареди.</string>
+    <string name="delete_product_failed">Продуктът не може да се изтрие.</string>
+    <string name="save_product_failed">Продуктът не може да се запази.</string>
+    <string name="product_unavailable">Този продукт вече не е достъпен.</string>
 </resources>

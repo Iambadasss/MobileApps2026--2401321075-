@@ -19,6 +19,11 @@
         android:id="@+id/productFormFragment"
         android:name="com.example.shoppinglist.ProductFormFragment"
         android:label="@string/add_product"
-        tools:layout="@layout/fragment_product_form" />
+        tools:layout="@layout/fragment_product_form">
+        <argument
+            android:name="productId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
 
 </navigation>
