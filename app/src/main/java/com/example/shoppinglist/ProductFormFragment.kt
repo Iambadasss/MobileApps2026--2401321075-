@@ -12,6 +12,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
@@ -21,7 +23,17 @@ import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
 
 class ProductFormFragment : Fragment(R.layout.fragment_product_form) {
-    private val viewModel: ProductFormViewModel by viewModels()
+    private val viewModel: ProductFormViewModel by viewModels {
+        viewModelFactory {
+            initializer {
+                val application = requireActivity().application as ShoppingListApplication
+                ProductFormViewModel(
+                    application.products,
+                    arguments?.getLong(PRODUCT_ID_ARGUMENT) ?: 0L,
+                )
+            }
+        }
+    }
     private var fieldsInitialized = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

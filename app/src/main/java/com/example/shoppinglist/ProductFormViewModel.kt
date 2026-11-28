@@ -1,11 +1,10 @@
 package com.example.shoppinglist
 
-import android.app.Application
 import android.database.sqlite.SQLiteException
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.shoppinglist.data.Product
+import com.example.shoppinglist.data.ProductRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,11 +29,9 @@ internal enum class ProductInputError {
 }
 
 internal class ProductFormViewModel(
-    application: Application,
-    savedStateHandle: SavedStateHandle,
-) : AndroidViewModel(application) {
-    private val repository = (application as ShoppingListApplication).products
-    private val productId = savedStateHandle.get<Long>(PRODUCT_ID_ARGUMENT) ?: 0L
+    private val repository: ProductRepository,
+    private val productId: Long,
+) : ViewModel() {
     private val formState = MutableStateFlow<ProductFormState>(ProductFormState.Loading)
     private val savingErrors = Channel<Unit>(Channel.CONFLATED)
 
