@@ -36,7 +36,10 @@ class ProductFormFragment : Fragment(R.layout.fragment_product_form) {
     }
     private var fieldsInitialized = false
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?,
+    ) {
         super.onViewCreated(view, savedInstanceState)
         fieldsInitialized = savedInstanceState?.getBoolean(FIELDS_INITIALIZED) == true
 
@@ -58,11 +61,15 @@ class ProductFormFragment : Fragment(R.layout.fragment_product_form) {
                     nameField.error = getString(R.string.product_name_required)
                     nameInput.requestFocus()
                 }
+
                 ProductInputError.QUANTITY -> {
                     quantityField.error = getString(R.string.product_quantity_invalid)
                     quantityInput.requestFocus()
                 }
-                null -> Unit
+
+                null -> {
+                    Unit
+                }
             }
         }
 
@@ -95,7 +102,8 @@ class ProductFormFragment : Fragment(R.layout.fragment_product_form) {
     }
 
     private fun closeForm(view: View) {
-        WindowCompat.getInsetsController(requireActivity().window, view)
+        WindowCompat
+            .getInsetsController(requireActivity().window, view)
             .hide(WindowInsetsCompat.Type.ime())
         findNavController().navigateUp()
     }

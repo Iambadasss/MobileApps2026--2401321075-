@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.androidx.room)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.ktlint)
 }
 
 android {
@@ -39,6 +40,10 @@ android {
 
 room {
     schemaDirectory("$projectDir/schemas")
+}
+
+ktlint {
+    version.set(libs.versions.ktlint)
 }
 
 dependencies {

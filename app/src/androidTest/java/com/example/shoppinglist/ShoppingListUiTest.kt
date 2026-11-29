@@ -54,11 +54,12 @@ class ShoppingListUiTest {
                 onView(withId(R.id.share_list_button)).perform(click())
 
                 Intents.intended(chooser)
-                val shared = IntentCompat.getParcelableExtra(
-                    Intents.getIntents().single { it.action == Intent.ACTION_CHOOSER },
-                    Intent.EXTRA_INTENT,
-                    Intent::class.java,
-                )
+                val shared =
+                    IntentCompat.getParcelableExtra(
+                        Intents.getIntents().single { it.action == Intent.ACTION_CHOOSER },
+                        Intent.EXTRA_INTENT,
+                        Intent::class.java,
+                    )
                 assertEquals(Intent.ACTION_SEND, shared?.action)
                 assertEquals("text/plain", shared?.type)
                 assertEquals("$title\n$name × 2", shared?.getStringExtra(Intent.EXTRA_TEXT))
@@ -68,19 +69,23 @@ class ShoppingListUiTest {
         }
     }
 
-    private fun waitForProduct(name: String): ViewAction = object : ViewAction {
-        override fun getConstraints(): Matcher<View> = isRoot()
+    private fun waitForProduct(name: String): ViewAction =
+        object : ViewAction {
+            override fun getConstraints(): Matcher<View> = isRoot()
 
-        override fun getDescription() = "Wait for the saved product to appear"
+            override fun getDescription() = "Wait for the saved product to appear"
 
-        override fun perform(uiController: UiController, root: View) {
-            val deadline = SystemClock.elapsedRealtime() + 10_000
-            do {
-                val row = root.findViewById<TextView>(R.id.product_row_name)
-                if (row?.isShown == true && row.text.toString() == name) return
-                uiController.loopMainThreadForAtLeast(50)
-            } while (SystemClock.elapsedRealtime() < deadline)
-            throw AssertionError("Saved product did not appear: $name")
+            override fun perform(
+                uiController: UiController,
+                root: View,
+            ) {
+                val deadline = SystemClock.elapsedRealtime() + 10_000
+                do {
+                    val row = root.findViewById<TextView>(R.id.product_row_name)
+                    if (row?.isShown == true && row.text.toString() == name) return
+                    uiController.loopMainThreadForAtLeast(50)
+                } while (SystemClock.elapsedRealtime() < deadline)
+                throw AssertionError("Saved product did not appear: $name")
+            }
         }
-    }
 }

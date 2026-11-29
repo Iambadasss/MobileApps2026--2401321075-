@@ -4,7 +4,9 @@ import com.example.shoppinglist.data.Product
 import com.example.shoppinglist.data.ProductDao
 import kotlinx.coroutines.flow.MutableStateFlow
 
-internal class FakeProductDao(initial: List<Product> = emptyList()) : ProductDao {
+internal class FakeProductDao(
+    initial: List<Product> = emptyList(),
+) : ProductDao {
     val products = MutableStateFlow(initial)
 
     override fun observeAll() = products

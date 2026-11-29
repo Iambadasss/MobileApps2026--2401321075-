@@ -16,7 +16,10 @@ internal const val PRODUCT_ID_ARGUMENT = "productId"
 internal sealed interface ProductFormState {
     data object Loading : ProductFormState
 
-    data class Ready(val product: Product?, val saving: Boolean = false) : ProductFormState
+    data class Ready(
+        val product: Product?,
+        val saving: Boolean = false,
+    ) : ProductFormState
 
     data object Unavailable : ProductFormState
 
@@ -42,43 +45,51 @@ internal class ProductFormViewModel(
     init {
         if (isEditing) {
             viewModelScope.launch {
-                formState.value = try {
-                    repository.findProduct(productId)
-                        ?.let { ProductFormState.Ready(it) }
-                        ?: ProductFormState.Unavailable
-                } catch (_: SQLiteException) {
-                    ProductFormState.Unavailable
-                }
+                formState.value =
+                    try {
+                        repository
+                            .findProduct(productId)
+                            ?.let { ProductFormState.Ready(it) }
+                            ?: ProductFormState.Unavailable
+                    } catch (_: SQLiteException) {
+                        ProductFormState.Unavailable
+                    }
             }
         } else {
             formState.value = ProductFormState.Ready(product = null)
         }
     }
 
-    fun save(rawName: String, rawQuantity: String): ProductInputError? {
+    fun save(
+        rawName: String,
+        rawQuantity: String,
+    ): ProductInputError? {
         val ready = formState.value as? ProductFormState.Ready ?: return null
         if (ready.saving) return null
 
         val name = rawName.trim()
         if (name.isEmpty()) return ProductInputError.NAME
-        val quantity = rawQuantity.trim().toIntOrNull()?.takeIf { it > 0 }
-            ?: return ProductInputError.QUANTITY
+        val quantity =
+            rawQuantity.trim().toIntOrNull()?.takeIf { it > 0 }
+                ?: return ProductInputError.QUANTITY
 
         formState.value = ready.copy(saving = true)
         viewModelScope.launch {
             try {
                 val product = Product(name = name, quantity = quantity, id = productId)
-                val saved = if (isEditing) {
-                    repository.updateProduct(product)
-                } else {
-                    repository.addProduct(product)
-                    true
-                }
-                formState.value = if (saved) {
-                    ProductFormState.Saved
-                } else {
-                    ProductFormState.Unavailable
-                }
+                val saved =
+                    if (isEditing) {
+                        repository.updateProduct(product)
+                    } else {
+                        repository.addProduct(product)
+                        true
+                    }
+                formState.value =
+                    if (saved) {
+                        ProductFormState.Saved
+                    } else {
+                        ProductFormState.Unavailable
+                    }
             } catch (_: SQLiteException) {
                 formState.value = ready
                 savingErrors.trySend(Unit)

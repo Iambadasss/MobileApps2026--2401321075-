@@ -9,9 +9,10 @@ open class ShoppingListApplication : Application() {
     internal val products by lazy { ProductRepository(createDatabase().productDao()) }
 
     protected open fun createDatabase(): ShoppingListDatabase =
-        Room.databaseBuilder(
-            this,
-            ShoppingListDatabase::class.java,
-            "shopping_list.db",
-        ).build()
+        Room
+            .databaseBuilder(
+                this,
+                ShoppingListDatabase::class.java,
+                "shopping_list.db",
+            ).build()
 }

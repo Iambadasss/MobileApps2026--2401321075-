@@ -14,16 +14,24 @@ internal class ProductsAdapter(
     private val onEdit: (Product) -> Unit,
     private val onDelete: (Product) -> Unit,
 ) : ListAdapter<Product, ProductsAdapter.ProductViewHolder>(ProductDiff) {
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int,
+    ): ProductViewHolder {
         val view = LayoutInflater.from(parent.context).inflate(R.layout.item_product, parent, false)
         return ProductViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
+    override fun onBindViewHolder(
+        holder: ProductViewHolder,
+        position: Int,
+    ) {
         holder.bind(getItem(position))
     }
 
-    inner class ProductViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    inner class ProductViewHolder(
+        view: View,
+    ) : RecyclerView.ViewHolder(view) {
         private val name = view.findViewById<TextView>(R.id.product_row_name)
         private val quantity = view.findViewById<TextView>(R.id.product_row_quantity)
         private val edit = view.findViewById<MaterialButton>(R.id.edit_product_button)
@@ -41,8 +49,14 @@ internal class ProductsAdapter(
     }
 
     private object ProductDiff : DiffUtil.ItemCallback<Product>() {
-        override fun areItemsTheSame(oldItem: Product, newItem: Product) = oldItem.id == newItem.id
+        override fun areItemsTheSame(
+            oldItem: Product,
+            newItem: Product,
+        ) = oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: Product, newItem: Product) = oldItem == newItem
+        override fun areContentsTheSame(
+            oldItem: Product,
+            newItem: Product,
+        ) = oldItem == newItem
     }
 }

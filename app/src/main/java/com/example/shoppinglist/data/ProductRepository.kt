@@ -1,6 +1,8 @@
 package com.example.shoppinglist.data
 
-internal class ProductRepository(private val dao: ProductDao) {
+internal class ProductRepository(
+    private val dao: ProductDao,
+) {
     val products = dao.observeAll()
 
     suspend fun findProduct(id: Long): Product? = dao.findById(id)

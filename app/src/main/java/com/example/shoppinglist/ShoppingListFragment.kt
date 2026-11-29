@@ -35,16 +35,20 @@ class ShoppingListFragment : Fragment(R.layout.fragment_shopping_list) {
     }
     private var deleteDialog: AlertDialog? = null
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?,
+    ) {
         super.onViewCreated(view, savedInstanceState)
         val status = view.findViewById<TextView>(R.id.list_status)
         val list = view.findViewById<RecyclerView>(R.id.products_list)
         val shareButton = view.findViewById<MaterialButton>(R.id.share_list_button)
         var shareText: String? = null
-        val adapter = ProductsAdapter(
-            onEdit = { openProductForm(it.id) },
-            onDelete = ::confirmDelete,
-        )
+        val adapter =
+            ProductsAdapter(
+                onEdit = { openProductForm(it.id) },
+                onDelete = ::confirmDelete,
+            )
         list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = adapter
         view.findViewById<MaterialButton>(R.id.add_product_button).setOnClickListener {
@@ -52,10 +56,11 @@ class ShoppingListFragment : Fragment(R.layout.fragment_shopping_list) {
         }
         shareButton.setOnClickListener {
             val text = shareText ?: return@setOnClickListener
-            val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, text)
-            }
+            val sendIntent =
+                Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, text)
+                }
             startActivity(Intent.createChooser(sendIntent, null))
         }
 
@@ -70,8 +75,7 @@ class ShoppingListFragment : Fragment(R.layout.fragment_shopping_list) {
                             list.isVisible = false
                             status.setText(R.string.list_load_failed)
                             status.isVisible = true
-                        }
-                        .collect { products ->
+                        }.collect { products ->
                             adapter.submitList(products)
                             shareText = formatShoppingList(getString(R.string.app_name), products)
                             shareButton.isEnabled = shareText != null
@@ -100,12 +104,13 @@ class ShoppingListFragment : Fragment(R.layout.fragment_shopping_list) {
     }
 
     private fun confirmDelete(product: Product) {
-        deleteDialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.delete_product_title)
-            .setMessage(getString(R.string.delete_product_message, product.name))
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.delete_product) { _, _ -> viewModel.delete(product) }
-            .show()
+        deleteDialog =
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.delete_product_title)
+                .setMessage(getString(R.string.delete_product_message, product.name))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete_product) { _, _ -> viewModel.delete(product) }
+                .show()
         deleteDialog?.setOnDismissListener { deleteDialog = null }
     }
 

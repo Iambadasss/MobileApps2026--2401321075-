@@ -9,7 +9,9 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
-internal class ShoppingListViewModel(private val repository: ProductRepository) : ViewModel() {
+internal class ShoppingListViewModel(
+    private val repository: ProductRepository,
+) : ViewModel() {
     private val deletionErrors = Channel<Unit>(Channel.CONFLATED)
 
     val products = repository.products
